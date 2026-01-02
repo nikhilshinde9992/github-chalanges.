@@ -1,0 +1,41 @@
+#include<stdio.h>
+#include<conio.h>
+#define MAX 100
+char stack[MAX];
+int top=-1;
+void push(char ch)
+{
+    stack[++top]=ch;
+}
+char pop()
+{
+    return stack[top--];
+}
+int is_balanced(char expr[])
+{
+    int i;
+    char temp;
+    for(i=0;expr[i];i++)
+    {
+        if(expr[i]=='('||expr[i]=='{'||expr[i]=='[')
+        {
+            if(top==-1)
+            return 0;
+            temp=pop();
+            if((expr[i]==')'&&temp!='(')||(expr[i]=='}'&&temp!='{')||(expr[i]==']'&&temp!='['))
+            return 0;
+        }        
+    }
+    return(top==-1);
+}
+int main()
+{
+    char expr[MAX];
+    printf("enter the expression");
+    fgets(expr,MAX,stdin);
+    if(is_balanced(expr))
+    printf("balanced parentheses \n");
+    else
+    printf("not balanced parentheses \n");
+    return 0;
+}
